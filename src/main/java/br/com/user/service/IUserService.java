@@ -20,4 +20,8 @@ public interface IUserService {
 
 	UserDTO login(String email);
 
+	void changePassword(String email, String currentPassword, String newPassword);
+
+	void deleteByEmail(String email);
+
 }
