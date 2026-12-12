@@ -1,5 +1,6 @@
 package br.com.user.controller;
 
+import br.com.user.models.dtos.ChangePasswordDTO;
 import br.com.user.service.IUserService;
 import com.br.azevedo.infra.log.method.MethodLoggable;
 import com.br.azevedo.model.dto.UserDTO;
@@ -110,5 +111,24 @@ public class UserController {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Informe um campo para atualizar");
 		}
 		return service.update(email, dto);
+	}
+
+	@MethodLoggable
+	@PatchMapping("/{email}/password")
+	@ResponseStatus(value = HttpStatus.NO_CONTENT)
+	@Operation(summary = "Alterar senha exigindo senha atual")
+	public void changePassword(
+			@PathVariable("email") @NotBlank @Email @Size(max = MAX_USER_FIELD_LENGTH) String email,
+			@Valid @RequestBody ChangePasswordDTO dto) {
+		service.changePassword(email, dto.getCurrentPassword(), dto.getNewPassword());
+	}
+
+	@MethodLoggable
+	@org.springframework.web.bind.annotation.DeleteMapping("/{email}")
+	@ResponseStatus(value = HttpStatus.NO_CONTENT)
+	@Operation(summary = "Excluir conta do usuário (LGPD)")
+	public void deleteUser(
+			@PathVariable("email") @NotBlank @Email @Size(max = MAX_USER_FIELD_LENGTH) String email) {
+		service.deleteByEmail(email);
 	}
 }
