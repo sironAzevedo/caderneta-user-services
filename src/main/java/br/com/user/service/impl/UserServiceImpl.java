@@ -156,6 +156,29 @@ public class UserServiceImpl implements IUserService {
 		return UserMapper.INSTANCE.toDTO(saved);
 	}
 
+	@Override
+	@Transactional
+	public void changePassword(String email, String currentPassword, String newPassword) {
+		User user = repo.findByEmail(email).orElseThrow(() -> new UserException("Usuario não encontrado"));
+		if (StringUtils.isNotBlank(user.getPassword())) {
+			if (StringUtils.isBlank(currentPassword) || !passwordEncoder.matches(currentPassword, user.getPassword())) {
+				throw new UserException("Senha atual inválida");
+			}
+		}
+		user.setPassword(passwordEncoder.encode(newPassword));
+		user.setUpdatedAt(LocalDate.now());
+		saveAndInvalidate(user);
+	}
+
+	@Override
+	@Transactional
+	public void deleteByEmail(String email) {
+		User user = repo.findByEmail(email).orElseThrow(() -> new UserException("Usuario não encontrado"));
+		Long userId = user.getId();
+		repo.delete(user);
+		events.publishEvent(new UserCache.Changed(userId, email));
+	}
+
 	private User saveAndInvalidate(User user) {
 		User saved = repo.save(user);
 		events.publishEvent(new UserCache.Changed(saved.getId(), saved.getEmail()));
