@@ -11,7 +11,7 @@
 
 	<groupId>br.com.user</groupId>
 	<artifactId>user-services</artifactId>
-	<version>1.0.42</version>
+	<version>1.0.43</version>
 	<name>user-services</name>
 	<description>Microservico para gerenciar Usuarios</description>
 
@@ -92,7 +92,7 @@
 		<dependency>
 			<groupId>com.br.azevedo</groupId>
 			<artifactId>commons-security</artifactId>
-			<version>1.0.28112026144325</version>
+			<version>1.0.31122026215859</version>
 <!--			<version>1.0-SNAPSHOT</version>-->
 			<exclusions>
 				<!-- commons-security usa JJWT 0.11.x. -->
