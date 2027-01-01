@@ -21,6 +21,13 @@ import java.util.Date;
 public class ControllerExceptionHandler extends ResponseEntityExceptionHandler {
 
 	@ResponseBody
+	@ResponseStatus(value = HttpStatus.BAD_REQUEST)
+	@ExceptionHandler(value = { BusinessException.class })
+	public com.br.azevedo.model.vo.StandardError handleBusinessException(BusinessException e) {
+		return com.br.azevedo.model.vo.StandardError.builder(HttpStatus.BAD_REQUEST.value(), e.getMessage(), new Date());
+	}
+
+	@ResponseBody
 	@ResponseStatus(value = HttpStatus.NOT_FOUND)
 	@ExceptionHandler(value = { EmptyResultDataAccessException.class, NotFoundException.class, UserException.class })
 	public com.br.azevedo.model.vo.StandardError tNotFound(RuntimeException e, HttpServletRequest request) {

@@ -4,7 +4,9 @@ import br.com.user.models.dtos.ChangePasswordDTO;
 import br.com.user.service.IUserService;
 import com.br.azevedo.infra.log.method.MethodLoggable;
 import com.br.azevedo.model.dto.UserDTO;
+import com.br.azevedo.model.enums.PerfilEnum;
 import com.br.azevedo.security.EnableSecurity;
+import com.br.azevedo.security.RequireRoles;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
@@ -92,6 +94,7 @@ public class UserController {
 	@MethodLoggable
 	@ResponseStatus(value = HttpStatus.OK)
 	@Operation(summary = "Find All User")
+	@RequireRoles(value = {PerfilEnum.ROLE_ADMIN, PerfilEnum.ROLE_APPLICATION}, allowApplication = true)
 	public List<UserDTO> findAll() {
 		return service.findAll();
 	}
